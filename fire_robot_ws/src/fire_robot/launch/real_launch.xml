@@ -1,0 +1,5 @@
+<launch>
+  <!-- Member 6: real robot, with Arduino.
+       TODO: add <node pkg="fire_robot" exec="..." /> for
+       bridge_node, fire_locator, behavior_node -->
+</launch>

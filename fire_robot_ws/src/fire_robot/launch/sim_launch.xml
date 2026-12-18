@@ -1,0 +1,5 @@
+<launch>
+  <!-- Member 6: home testing, no Arduino.
+       TODO: add <node pkg="fire_robot" exec="..." /> for
+       fake_sensor, fire_locator, behavior_node, odom_node -->
+</launch>
