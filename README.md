@@ -1,22 +1,23 @@
-# fire_robot_ws
+# Fire robot
 
-Fire-fighting robot: Arduino firmware + ROS 2 (Python). See `docs/` for the project plan and interface contract.
+## Folders
+    firmware/fire_robot_firmware/   Arduino code            (Member 1, 2)
+    src/fire_robot/fire_robot/      ROS 2 nodes (python)    one file per node
+    src/fire_robot/launch/          sim_launch.xml, real_launch.xml   (Member 6)
+    docs/                           plan, topic list, wiring photo
 
-## Layout
-    firmware/fire_robot_firmware/   Arduino sketch                      (Member 1, 2)
-    hardware/                       wiring notes, pin map, calibration  (Member 2, 6)
-    docs/                           plan PDF, interfaces.md, report     (all)
-    src/fire_robot                  bridge_node                         (Member 1)
-    src/fire_robot/                 fire_locator                        (Member 3)
-    src/fire_robot/                 behavior_node                       (Member 4)
-    src/fire_robot/                fake_sensor, odom_node              (Member 5)
-    src/fire_robot/                launch, params, test scenarios      (Member 6)
+## Who writes which file
+    bridge_node.py     Member 1
+    fire_locator.py    Member 3
+    behavior_node.py   Member 4
+    fake_sensor.py     Member 5
+    odom_node.py       Member 5 (optional)
+    launch/*.xml       Member 6
 
-## Build
+## Build and run
     colcon build --symlink-install
     source install/setup.bash
+    ros2 run fire_robot fake_sensor        # run one node alone
+    ros2 launch fire_robot sim_launch.xml  # run everything (no Arduino)
 
-## Day 1
-1. Fix the pin map in the Arduino file and in docs/interfaces.md
-2. Lock the five topic names and their message types
-3. Confirm the serial line format
+After adding a new node file, add one line for it in setup.py (entry_points).
